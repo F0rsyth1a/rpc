@@ -1,0 +1,35 @@
+#ifndef COMM_ERROR_CODE_H
+#define COMM_ERROR_CODE_H
+
+namespace tinyrpc
+{
+
+#ifndef SYS_ERROR_PREFIX
+#define SYS_ERROR_PREFIX(xx) 1000##xx
+#endif
+
+namespace tinyrpc {
+
+constexpr int SYS_ERR_BASE = 100000;
+
+enum ErrorCode {
+    ERROR_PEER_CLOSE             = SYS_ERR_BASE + 0,
+    ERROR_FAILED_CONNECT         = SYS_ERR_BASE + 1,
+    ERROR_FAILED_GET_REPLY       = SYS_ERR_BASE + 2,
+    ERROR_FAILED_DESERIALIZE     = SYS_ERR_BASE + 3,
+    ERROR_FAILED_SERIALIZE       = SYS_ERR_BASE + 4,
+    ERROR_FAILED_ENCODE          = SYS_ERR_BASE + 5,
+    ERROR_FAILED_DECODE          = SYS_ERR_BASE + 6,
+    ERROR_RPC_CALL_TIMEOUT       = SYS_ERR_BASE + 7,
+    ERROR_SERVICE_NOT_FOUND      = SYS_ERR_BASE + 8,
+    ERROR_METHOD_NOT_FOUND       = SYS_ERR_BASE + 9,
+    ERROR_PARSE_SERVICE_NAME     = SYS_ERR_BASE + 10,
+    ERROR_NOT_SET_ASYNC_PRE_CALL = SYS_ERR_BASE + 11,
+    ERROR_CONNECT_SYS_ERR        = SYS_ERR_BASE + 12
+};
+
+}
+
+}
+
+#endif
